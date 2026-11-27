@@ -11,6 +11,7 @@ import {
   JobsDirectoryView,
   PersonasDirectoryView,
 } from './components/ExploreViews';
+import { HomeInteractiveExplorer } from './components/HomeInteractiveExplorer';
 
 type AppTab = 'home' | 'quiz' | 'result' | 'types' | 'jobs' | 'guide';
 
@@ -19,6 +20,7 @@ export default function App() {
   const [largeText, setLargeText] = useState<boolean>(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [selectedHomeStep, setSelectedHomeStep] = useState<number | null>(null);
 
   const assessmentResult = useMemo(() => {
     if (Object.keys(answers).length < QUIZ_QUESTIONS.length) {
@@ -293,49 +295,82 @@ export default function App() {
               </div>
             </section>
 
-            {/* 4-Column Summary Strip below Hero Split */}
+            {/* 4-Column Interactive Summary Strip below Hero Split */}
             <section
               aria-label="검사 구성 요약"
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
             >
               {[
                 {
+                  step: 1,
                   num: '01',
                   title: '신체 활동 수준 반영',
                   desc: '실내 좌식형, 균형 이동형, 야외 활력형 3단계로 무리 없는 현장을 선별합니다.',
                 },
                 {
+                  step: 2,
                   num: '02',
                   title: '3대 업무 성격 분석',
                   desc: '대인관계형, 기술·현장형, 사무·기획형 비중을 정밀하게 계산합니다.',
                 },
                 {
+                  step: 3,
                   num: '03',
                   title: '근로 시간 리듬 매칭',
                   desc: '월 30시간 공익활동부터 월 60시간 역량활용, 공동체사업단까지 연결합니다.',
                 },
                 {
+                  step: 4,
                   num: '04',
                   title: '16가지 시니어 MBTI',
                   desc: '소통·집중, 실무·기획, 공감·체계, 안정·유연 4축 성향 리포트를 제공합니다.',
                 },
-              ].map((card) => (
-                <div
-                  key={card.num}
-                  className="bg-white rounded-2xl border border-[#E2E6EE] p-6 space-y-2"
-                >
-                  <div className="font-mono-num text-sm font-semibold text-[#0F6B5D]">
-                    {card.num}.
-                  </div>
-                  <h2 className="font-sans font-bold text-base text-[#141821]">
-                    {card.title}
-                  </h2>
-                  <p className="text-sm text-[#525B6C] leading-relaxed">
-                    {card.desc}
-                  </p>
-                </div>
-              ))}
+              ].map((card) => {
+                const isSelected = selectedHomeStep === card.step;
+                return (
+                  <button
+                    key={card.num}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      setSelectedHomeStep(card.step);
+                      document
+                        .getElementById('home-interactive-explorer')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }}
+                    className={`text-left rounded-2xl border p-6 space-y-2 transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#F4FAF8] border-[#0F6B5D] ring-1 ring-[#0F6B5D]'
+                        : 'bg-white border-[#E2E6EE] hover:border-[#0F6B5D]/60 hover:bg-[#FAFDFC]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono-num text-sm font-semibold text-[#0F6B5D]">
+                        {card.num}.
+                      </span>
+                      <span className="text-[11px] font-medium text-[#0F6B5D]">
+                        {isSelected ? '선택됨' : '체험하기'}
+                      </span>
+                    </div>
+                    <h2 className="font-sans font-bold text-base text-[#141821]">
+                      {card.title}
+                    </h2>
+                    <p className="text-sm text-[#525B6C] leading-relaxed break-keep">
+                      {card.desc}
+                    </p>
+                  </button>
+                );
+              })}
             </section>
+
+            {/* Interactive Quick Job & MBTI Explorer */}
+            <HomeInteractiveExplorer
+              largeText={largeText}
+              selectedStep={selectedHomeStep}
+              onSelectStep={setSelectedHomeStep}
+              onStartQuiz={handleStartQuiz}
+              onBrowseAllJobs={() => navigateTo('jobs')}
+            />
 
             {/* Quick Explore Links Section */}
             <section className="bg-white rounded-2xl border border-[#E2E6EE] p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -343,7 +378,7 @@ export default function App() {
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-[#141821]">
                   천안시시니어클럽에는 어떤 일자리들이 있을까요?
                 </h2>
-                <p className="text-sm sm:text-base text-[#525B6C] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#525B6C] leading-relaxed break-keep">
                   아동안전돌봄이·에코천안 등 공익활동부터 시니어금융서비스지원단·남산의봄·카페 별무리·너두나두 호두과자까지 24개 실제 사업단을 미리 둘러보실 수 있습니다.
                 </p>
               </div>

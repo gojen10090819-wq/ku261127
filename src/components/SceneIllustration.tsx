@@ -188,12 +188,12 @@ const JOB_PHOTO_MAP: Record<string, { src: string; alt: string }> = {
     alt: '어린이와 어르신의 승하차 및 통학·통원 이동 안전을 돕는 승하차보호원 시니어',
   },
   job_cheonan_cafe_namsan: {
-    src: '/src/assets/images/cheonan_job_cafe_1795755844899.jpg',
-    alt: '실버카페 남산의봄·버들의봄에서 웃으며 커피를 제조하는 시니어 바리스타',
+    src: '/src/assets/images/cheonan_namsan_bom_cafe_clean_1795757027159.jpg',
+    alt: '실버카페 남산의봄 카운터에서 환하게 웃으며 라떼와 음료를 건네는 시니어 바리스타 모습',
   },
   job_cheonan_cafe_byulmurri: {
-    src: '/src/assets/images/cheonan_job_cafe_1795755844899.jpg',
-    alt: '독립기념관 카페 별무리에서 손님을 맞이하는 시니어 바리스타 모습',
+    src: '/src/assets/images/cheonan_independence_hall_1795756919132.jpg',
+    alt: '천안 독립기념관 겨레의집 광장 앞에서 음료와 베이커리를 들고 환하게 웃으며 방문객을 맞이하는 카페 별무리 시니어 운영원',
   },
   job_cheonan_camellia: {
     src: '/src/assets/images/job_footspa_camellia_1795756045512.jpg',
@@ -247,13 +247,13 @@ const JOB_PHOTO_MAP: Record<string, { src: string; alt: string }> = {
     src: '/src/assets/images/job_hospital_kiosk_1795756044575.jpg',
     alt: '공공의료기관 무인접수기 앞에서 어르신 환자의 진료 접수를 친절히 돕는 시니어 서포터즈',
   },
-  job_cheonan_nonocare: {
-    src: '/src/assets/images/job_nonocare_visit_1795756044640.jpg',
-    alt: '가정을 방문해 손을 맞잡고 차를 나누며 어르신의 안부를 살피는 노노케어 시니어',
-  },
   job_cheonan_disabled_manager: {
-    src: '/src/assets/images/job_nonocare_visit_1795756044640.jpg',
-    alt: '장애인복지 시설과 가정에서 따뜻하게 일상과 프로그램 참여를 돕는 시니어 매니저',
+    src: '/src/assets/images/cheonan_disabled_activity_manager_1795757099915.jpg',
+    alt: '복지센터 활동실에서 발달장애인 이용자들과 나란히 앉아 교구·만들기 프로그램을 따뜻하게 돕는 시니어 활동매니저 모습',
+  },
+  job_cheonan_namsan_care: {
+    src: '/src/assets/images/cheonan_namsan_center_care_1795757212832.jpg',
+    alt: '어르신일자리복지센터 로비에서 방문 어르신을 반갑게 맞이하며 층별 이용을 안내하는 남산센터돌봄이 시니어',
   },
   job_cheonan_instructor: {
     src: '/src/assets/images/cheonan_job_desk_1795755843062.jpg',
